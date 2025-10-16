@@ -1,0 +1,82 @@
+1. Carga aleatoria de un array de flotantes [30 %]
+Enunciado:
+Crear un algoritmo que realice la carga aleatoria de un arreglo unidimensional de números reales (flotantes). El tamaño del arreglo debe ser de 10 elementos.
+Requisitos:
+● Mostrar el arreglo completo una vez cargado.
+● Validar que realmente se ingresen números, si se ingresan letras o cualquier otra cosa pedir un reingreso de datos.
+● Explicar brevemente cómo funciona el algoritmo: ¿qué hace cada parte?, ¿cómo funciona la carga aleatoria?
+
+El verificador de enteros, evita que el programa falle si el usuario ingresa letras o símbolos cuando se espera un número entero.
+Revisando que la cadena ingresada contenga únicamente dígitos. Recorriendo cada carácter de la cadena.
+
+El verificador de decimales, asegura que los números ingresen correctamente sin romper el programa.
+Comprobando que la cadena sea un número decimal válido (solo dígitos y un único punto) contando los dígitos y los puntos mientras recorre la cadena.
+
+Pedir índice evita errores como “índice fuera de rango” al asignar valores en la lista. Usa verificar_entero para asegurar
+que el ingreso sea un número entero y comprueba que el número esté dentro del rango 
+
+Pedir decimal asegura que la lista solo contenga números decimales válidos y evita errores de conversión. Usa verificar_decimal para validar que
+efectivamente es un decimal y convierte el texto a float
+
+Cargar aleatoriamente separa la lógica de asignación del ingreso de datos, haciendo el código más modular y limpio. Colocando un número
+decimal en un índice específico de la lista.
+
+La carga aleatoria funciona recorriendo la lista con un for según su tamaño, indicando el índice donde quiero realizar la carga.
+
+-------------------------------------------------------------------------------------------------------------------------
+   
+2. Recursividad – Elegir UNA opción [30 %]
+Enunciado:
+Implementar una de las siguientes funciones de manera recursiva:
+a) Factorial
+b) Fibonacci
+c) Potencia (base elevada al exponente)
+Explicar el funcionamiento de la misma y además:
+● Explicar cuál es el caso base de la recursión elegida.
+● Responder:
+¿Es realmente eficiente el uso de recursividad para resolver este problema? ¿Por qué sí o por qué no?
+
+El caso base de mi función es el 0/1 ya que una vez que se llega a ese valor, debe finalizar la recursividad.
+Si porque es facil de aplicar, ya que simplemente es copiar y pegar una formula matematica dentro de mi codigo. 
+Pero además, la función recursiva normalmente tiene un manteniminto más sensillo y simplicidad conceptual. 
+Aun así, siempre es más optimo en recursos la solución interativa (For/While) ya que consume me menos espacio en
+la memoria, es mas efiscinte y no tienen limite de recursión (1000)
+
+-------------------------------------------------------------------------------------------------------------------------
+
+3. Cadenas – Vocales duplicadas [40 %]
+
+Enunciado:
+Crear una función que reciba una cadena de caracteres y retorne una nueva cadena, eliminando las vocales repetidas, conservando solo la primera aparición de cada una. 
+El resultado debe mantener el orden original de los caracteres.
+
+Condiciones:
+● Las vocales se consideran iguales sin importar si están en mayúsculas o minúsculas.
+Ejemplo: 'A' y 'a' cuentan como la misma vocal.
+● Solo se eliminan las vocales repetidas. Las consonantes siempre se mantienen.
+● Sólo debe utilizarse:
+○ ord() y chr() para trabajar con caracteres.
+○ Algoritmia básica vista en clase (estructuras de control como if, for, variables auxiliares, moverse entre posiciones, etc.).
+○ No deben usarse métodos de cadenas como lower(), find(), count(), etc.
+ Ejemplo:
+● Entrada: Hola Mundo Mariano Chau
+● Salida: Hola Mund Mrin Ch
+ Además deben explicar:
+
+● ¿Cómo identificaron si un carácter era una vocal?
+Use ord para obtener el código ASCII del carácter. Si era una mayúscula, se convierte en minúscula sumando 32 a su código
+chr, ya que en ASCII las mayúsculas y minúsculas están separadas por 32 posiciones. Después compara los números ASCII.
+
+● ¿Cómo evitaron agregar vocales repetidas?
+Cada vocal tiene una bandera que empieza en False, cuando la vocal aparece por primera vez,
+se agrega a la nueva cadena y su bandera cambia a True. Si vuelve a aparecer, la funcion
+detecta que la bandera ya está en True y no la vuelve a agregar.
+
+● ¿Qué estrategia usaron para preservar el orden de la cadena?
+Recorro la cadena de izquierda a derecha con un for, agregando los caracteres válidos en el mismo orden en que aparecen.
+NO se altera el orden original, ni se reordena la lista, solo se filtran repeticiones.
+
+● ¿Por qué debo retornar una nueva cadena y no puedo modificar la original? 
+Porque las cadenas (str) son inmutables, osea, no se pueden cambiar una vez definidas.
+Por eso, cada vez que agregamos un carácter, estamos creando una nueva cadena, acumulando los caracteres válidos en nueva_cadena.
+Así, el resultado final es una nueva versión modificada, sin tocar el texto original.
